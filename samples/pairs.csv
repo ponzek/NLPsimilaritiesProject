@@ -1,0 +1,13 @@
+split,kind,label,target,source
+validation,verbatim,1,All sensors were recalibrated before the second field campaign.,All sensors were recalibrated before the second field campaign.
+validation,paraphrase,1,The treatment reduced the duration of hospital stays.,Patients who received therapy left the hospital sooner.
+validation,terminology,0,The statistical analysis examined rainfall variability.,Statistical analysis of protein structures revealed distinct folds.
+validation,unrelated,0,The glacier retreated rapidly during summer.,A new compiler optimized memory usage.
+validation,paraphrase,1,The cells divided more slowly at low temperatures.,Cooling reduced the rate of cell division.
+validation,negative,0,The northern lake contained no detectable mercury.,The northern lake had high levels of mercury.
+test,verbatim,1,The detector was placed beneath a thin layer of sand.,The detector was placed beneath a thin layer of sand.
+test,quotation,1,"As reported [4] “three observers independently classified every recorded event by severity”.",Three observers independently classified every recorded event by severity.
+test,paraphrase,1,The new protocol cut power consumption in half.,Energy use dropped by fifty percent after the procedure changed.
+test,terminology,0,We conducted a randomized controlled trial of exercise.,A randomized controlled trial evaluated an antiviral drug.
+test,unrelated,0,Galaxies rotate around their centers of mass.,Soil acidity influences crop yields.
+test,negative,0,Removing the filter increased measurement error.,Removing the filter decreased measurement error.

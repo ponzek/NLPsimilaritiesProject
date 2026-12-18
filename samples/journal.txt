@@ -1,0 +1,11 @@
+Introduction
+River sensors record temperature every hour throughout the winter.
+
+Methods
+We measured dissolved oxygen at six stations along the river [1].
+
+Results
+Floodwater reached the lower bridge before sunrise.
+
+References
+River monitoring with distributed sensors across six sampling stations.

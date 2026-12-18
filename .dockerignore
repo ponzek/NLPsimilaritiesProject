@@ -1,0 +1,9 @@
+*
+!requirements*.txt
+!analyzer/
+!analyzer/*.py
+!.streamlit/
+!.streamlit/config.toml
+!samples/
+!samples/*.txt
+!app.py

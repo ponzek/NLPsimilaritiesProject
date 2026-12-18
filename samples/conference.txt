@@ -1,0 +1,5 @@
+Methods
+We measured dissolved oxygen at six stations along the river.
+
+References
+River monitoring with distributed sensors across six sampling stations.
