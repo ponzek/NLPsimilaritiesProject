@@ -1,0 +1,408 @@
+{
+  "baseline": {
+    "pairs": {
+      "synthetic": {
+        "exact": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.3333333333333333
+        },
+        "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+        "cutoff": 0.63,
+        "validation": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "tn": 2,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "false_positive_rate": 0.3333333333333333,
+          "false_negative_rate": 0.0
+        },
+        "semantic_test": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "tn": 2,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "false_positive_rate": 0.3333333333333333,
+          "false_negative_rate": 0.3333333333333333
+        },
+        "runtime_seconds": 29.9565
+      },
+      "paws": {
+        "exact": {
+          "tp": 18,
+          "fp": 22,
+          "fn": 17,
+          "tn": 36,
+          "precision": 0.45,
+          "recall": 0.5142857142857142,
+          "f1": 0.48,
+          "false_positive_rate": 0.3793103448275862,
+          "false_negative_rate": 0.4857142857142857
+        },
+        "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+        "cutoff": 0.99,
+        "validation": {
+          "tp": 26,
+          "fp": 8,
+          "fn": 17,
+          "tn": 40,
+          "precision": 0.7647058823529411,
+          "recall": 0.6046511627906976,
+          "f1": 0.6753246753246753,
+          "false_positive_rate": 0.16666666666666666,
+          "false_negative_rate": 0.3953488372093023
+        },
+        "semantic_test": {
+          "tp": 12,
+          "fp": 15,
+          "fn": 23,
+          "tn": 43,
+          "precision": 0.4444444444444444,
+          "recall": 0.34285714285714286,
+          "f1": 0.3870967741935484,
+          "false_positive_rate": 0.25862068965517243,
+          "false_negative_rate": 0.6571428571428571
+        },
+        "runtime_seconds": 4.1681
+      }
+    },
+    "documents": {
+      "cases": [
+        {
+          "id": "ieee_two_col",
+          "eligible": 49,
+          "expected_eligible": 59,
+          "word_extraction_accuracy": 0.8305,
+          "matched": 24,
+          "expected_matched": 24,
+          "exact_pct": 48.9796,
+          "expected_exact_pct": 40.678,
+          "exact_abs_error_pp": 8.3016,
+          "sections": [
+            "Front matter",
+            "I. INTRODUCTION",
+            "I evaluated thermal drift across six basins.",
+            "II. TELEMETRY METHODS",
+            "III. DISCUSSION"
+          ]
+        },
+        {
+          "id": "springer_double_spaced",
+          "eligible": 10,
+          "expected_eligible": 25,
+          "word_extraction_accuracy": 0.4,
+          "matched": 10,
+          "expected_matched": 10,
+          "exact_pct": 100.0,
+          "expected_exact_pct": 40.0,
+          "exact_abs_error_pp": 60.0,
+          "sections": [
+            "1. Introduction"
+          ]
+        },
+        {
+          "id": "latex_manuscript",
+          "eligible": 22,
+          "expected_eligible": 17,
+          "word_extraction_accuracy": 0.7059,
+          "matched": 12,
+          "expected_matched": 12,
+          "exact_pct": 54.5455,
+          "expected_exact_pct": 70.5882,
+          "exact_abs_error_pp": 16.0427,
+          "sections": [
+            "Front matter",
+            "Methods"
+          ]
+        },
+        {
+          "id": "multi_source_overlap",
+          "eligible": 25,
+          "expected_eligible": 25,
+          "word_extraction_accuracy": 1.0,
+          "matched": 8,
+          "expected_matched": 8,
+          "exact_pct": 32.0,
+          "expected_exact_pct": 32.0,
+          "exact_abs_error_pp": 0.0,
+          "sections": [
+            "Introduction"
+          ]
+        }
+      ],
+      "passage_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0
+      },
+      "mean_word_extraction_accuracy": 0.7341,
+      "exact_coverage_mae_pp": 21.0861,
+      "runtime_seconds": 1.1337,
+      "peak_python_mb": 0.546,
+      "rss_mb": 589.238,
+      "rss_delta_mb": 4.684
+    },
+    "stress_6k_vs_98k": {
+      "target_words": 6020,
+      "ref_words": 98500,
+      "ingest_seconds": 5.4541,
+      "analyze_seconds": 3.7143,
+      "total_seconds": 9.1684,
+      "peak_python_mb": 51.877,
+      "rss_mb": 663.848,
+      "rss_delta_mb": 34.156
+    }
+  },
+  "corrected": {
+    "pairs": {
+      "synthetic": {
+        "exact": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.3333333333333333,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall_ci95": [
+            0.2077,
+            0.9385
+          ]
+        },
+        "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+        "cutoff": 0.63,
+        "validation": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "tn": 2,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "false_positive_rate": 0.3333333333333333,
+          "false_negative_rate": 0.0,
+          "precision_ci95": [
+            0.3006,
+            0.9544
+          ],
+          "recall_ci95": [
+            0.4385,
+            1.0
+          ]
+        },
+        "semantic_test": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "tn": 2,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "false_positive_rate": 0.3333333333333333,
+          "false_negative_rate": 0.3333333333333333,
+          "precision_ci95": [
+            0.2077,
+            0.9385
+          ],
+          "recall_ci95": [
+            0.2077,
+            0.9385
+          ]
+        },
+        "validation_roc_auc": 0.888889,
+        "validation_pr_auc": 0.916667,
+        "test_roc_auc": 0.666667,
+        "test_pr_auc": 0.755556,
+        "runtime_seconds": 30.0697
+      },
+      "paws": {
+        "exact": {
+          "tp": 18,
+          "fp": 22,
+          "fn": 17,
+          "tn": 36,
+          "precision": 0.45,
+          "recall": 0.5142857142857142,
+          "f1": 0.48,
+          "false_positive_rate": 0.3793103448275862,
+          "false_negative_rate": 0.4857142857142857,
+          "precision_ci95": [
+            0.3071,
+            0.6017
+          ],
+          "recall_ci95": [
+            0.3557,
+            0.6701
+          ]
+        },
+        "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+        "cutoff": 0.99,
+        "validation": {
+          "tp": 26,
+          "fp": 8,
+          "fn": 17,
+          "tn": 40,
+          "precision": 0.7647058823529411,
+          "recall": 0.6046511627906976,
+          "f1": 0.6753246753246753,
+          "false_positive_rate": 0.16666666666666666,
+          "false_negative_rate": 0.3953488372093023,
+          "precision_ci95": [
+            0.6,
+            0.8756
+          ],
+          "recall_ci95": [
+            0.4558,
+            0.7363
+          ]
+        },
+        "semantic_test": {
+          "tp": 12,
+          "fp": 15,
+          "fn": 23,
+          "tn": 43,
+          "precision": 0.4444444444444444,
+          "recall": 0.34285714285714286,
+          "f1": 0.3870967741935484,
+          "false_positive_rate": 0.25862068965517243,
+          "false_negative_rate": 0.6571428571428571,
+          "precision_ci95": [
+            0.2759,
+            0.6269
+          ],
+          "recall_ci95": [
+            0.2083,
+            0.5085
+          ]
+        },
+        "validation_roc_auc": 0.718508,
+        "validation_pr_auc": 0.733251,
+        "test_roc_auc": 0.565025,
+        "test_pr_auc": 0.482852,
+        "runtime_seconds": 4.2902
+      }
+    },
+    "documents": {
+      "cases": [
+        {
+          "id": "ieee_two_col",
+          "eligible": 59,
+          "expected_eligible": 59,
+          "word_extraction_accuracy": 1.0,
+          "matched": 24,
+          "expected_matched": 24,
+          "exact_pct": 40.678,
+          "expected_exact_pct": 40.678,
+          "exact_abs_error_pp": 0.0,
+          "sections": [
+            "Front matter",
+            "I. INTRODUCTION",
+            "II. TELEMETRY METHODS",
+            "III. DISCUSSION"
+          ]
+        },
+        {
+          "id": "springer_double_spaced",
+          "eligible": 25,
+          "expected_eligible": 25,
+          "word_extraction_accuracy": 1.0,
+          "matched": 10,
+          "expected_matched": 10,
+          "exact_pct": 40.0,
+          "expected_exact_pct": 40.0,
+          "exact_abs_error_pp": 0.0,
+          "sections": [
+            "1. Introduction"
+          ]
+        },
+        {
+          "id": "latex_manuscript",
+          "eligible": 17,
+          "expected_eligible": 17,
+          "word_extraction_accuracy": 1.0,
+          "matched": 12,
+          "expected_matched": 12,
+          "exact_pct": 70.5882,
+          "expected_exact_pct": 70.5882,
+          "exact_abs_error_pp": 0.0,
+          "sections": [
+            "Methods"
+          ]
+        },
+        {
+          "id": "multi_source_overlap",
+          "eligible": 25,
+          "expected_eligible": 25,
+          "word_extraction_accuracy": 1.0,
+          "matched": 8,
+          "expected_matched": 8,
+          "exact_pct": 32.0,
+          "expected_exact_pct": 32.0,
+          "exact_abs_error_pp": 0.0,
+          "sections": [
+            "Introduction"
+          ]
+        }
+      ],
+      "passage_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "precision_ci95": [
+          0.5655,
+          1.0
+        ],
+        "recall_ci95": [
+          0.5655,
+          1.0
+        ]
+      },
+      "mean_word_extraction_accuracy": 1.0,
+      "exact_coverage_mae_pp": 0.0,
+      "runtime_seconds": 1.069,
+      "peak_python_mb": 0.556,
+      "rss_mb": 585.539,
+      "rss_delta_mb": 1.977
+    },
+    "stress_6k_vs_98k": {
+      "target_words": 6020,
+      "ref_words": 98500,
+      "ingest_seconds": 5.1005,
+      "analyze_seconds": 3.9508,
+      "total_seconds": 9.0513,
+      "peak_python_mb": 51.874,
+      "rss_mb": 663.324,
+      "rss_delta_mb": 33.961
+    }
+  }
+}

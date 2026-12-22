@@ -1,8 +1,43 @@
+# Virtual environments
 .venv/
+venv/
+env/
+
+# Downloaded models & caches
 models/
+.cache/
+huggingface/
+
+# Private manuscripts & local data directories
+manuscripts/
+private/
+uploads/
+data/
+/*.pdf
+/*.docx
+/*.tex
+/*.latex
+
+# API credentials & secrets
+.env
+.env.*
+.streamlit/secrets.toml
+*secret*
+*credentials*
+*.key
+*.pem
+
+# Temporary, logs & OS files
 *.log
+*.tmp
+*.bak
+*.swp
+tmp/
+temp/
 __pycache__/
 .pytest_cache/
+.ipynb_checkpoints/
+Thumbs.db
+.DS_Store
 paws.csv
-.streamlit/secrets.toml
 *.zip

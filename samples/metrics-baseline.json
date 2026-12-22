@@ -1,0 +1,70 @@
+{
+  "samples/pairs.csv": {
+    "exact": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "false_positive_rate": 0.0
+    },
+    "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+    "cutoff": 0.63,
+    "validation": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 2,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "false_positive_rate": 0.3333333333333333
+    },
+    "semantic_test": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "tn": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "false_positive_rate": 0.3333333333333333
+    }
+  },
+  "paws.csv": {
+    "exact": {
+      "tp": 18,
+      "fp": 22,
+      "fn": 17,
+      "tn": 36,
+      "precision": 0.45,
+      "recall": 0.5142857142857142,
+      "f1": 0.48,
+      "false_positive_rate": 0.3793103448275862
+    },
+    "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+    "cutoff": 0.99,
+    "validation": {
+      "tp": 26,
+      "fp": 8,
+      "fn": 17,
+      "tn": 40,
+      "precision": 0.7647058823529411,
+      "recall": 0.6046511627906976,
+      "f1": 0.6753246753246753,
+      "false_positive_rate": 0.16666666666666666
+    },
+    "semantic_test": {
+      "tp": 12,
+      "fp": 15,
+      "fn": 23,
+      "tn": 43,
+      "precision": 0.4444444444444444,
+      "recall": 0.34285714285714286,
+      "f1": 0.3870967741935484,
+      "false_positive_rate": 0.25862068965517243
+    }
+  }
+}

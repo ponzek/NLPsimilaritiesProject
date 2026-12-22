@@ -27,7 +27,9 @@
     "exclude": [
       "references",
       "acknowledgments",
+      "declarations",
       "equations",
+      "citations",
       "headers",
       "footers"
     ],
@@ -58,7 +60,7 @@
       1.0,
       0.9850015044212341,
       0.2627725601196289,
-      1.0000001192092896
+      1.0
     ],
     "sources": [
       {
@@ -75,7 +77,7 @@
         "matched": 19,
         "exact": 52.7778,
         "longest": 10,
-        "semantic_mean": 0.7124512642621994,
+        "semantic_mean": 0.712451234459877,
         "sections": {
           "Introduction": 0.0,
           "Methods": 90.9091,
@@ -144,7 +146,7 @@
           "start": 228,
           "end": 298,
           "text": "River monitoring with distributed sensors across six sampling stations",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -244,7 +246,7 @@
           "start": 228,
           "end": 298,
           "text": "River monitoring with distributed sensors across six sampling stations",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -269,7 +271,7 @@
           "start": 228,
           "end": 298,
           "text": "River monitoring with distributed sensors across six sampling stations",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -294,7 +296,7 @@
           "start": 228,
           "end": 298,
           "text": "River monitoring with distributed sensors across six sampling stations",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -319,7 +321,7 @@
           "start": 13,
           "end": 78,
           "text": "River sensors record temperature every hour throughout the winter",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -344,7 +346,7 @@
           "start": 13,
           "end": 78,
           "text": "River sensors record temperature every hour throughout the winter",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -369,7 +371,7 @@
           "start": 13,
           "end": 78,
           "text": "River sensors record temperature every hour throughout the winter",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -394,7 +396,7 @@
           "start": 13,
           "end": 78,
           "text": "River sensors record temperature every hour throughout the winter",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -410,20 +412,20 @@
     ]
   },
   "after": {
-    "eligible": 27,
+    "eligible": 26,
     "matched": 19,
-    "exact": 70.3704,
-    "self_similarity": 37.037,
-    "external": 33.3333,
+    "exact": 73.0769,
+    "self_similarity": 38.4615,
+    "external": 34.6154,
     "review": true,
     "sections": {
       "Introduction": 100.0,
-      "Methods": 90.9091,
+      "Methods": 100.0,
       "Results": 0.0
     },
     "semantic_cosines": [
       1.0,
-      0.9850015044212341,
+      1.0,
       0.2627725601196289
     ],
     "sources": [
@@ -439,12 +441,12 @@
         "sha256": "7200cdca54e4dd676d29154cee10440eb15cb3370fa91c4bb310783406a3ca87",
         "eligible": 10,
         "matched": 10,
-        "exact": 37.037,
+        "exact": 38.4615,
         "longest": 10,
-        "semantic_mean": 0.5404792428016663,
+        "semantic_mean": 0.5454787413279215,
         "sections": {
           "Introduction": 0.0,
-          "Methods": 90.9091,
+          "Methods": 100.0,
           "Results": 0.0
         }
       },
@@ -460,9 +462,9 @@
         "sha256": "8574864d9193cad52e1b5982a8e35d30fb341e04ef9aed0afd58c2dabc833f8f",
         "eligible": 9,
         "matched": 9,
-        "exact": 33.3333,
+        "exact": 34.6154,
         "longest": 9,
-        "semantic_mean": 0.5463787317276001,
+        "semantic_mean": 0.5470771789550781,
         "sections": {
           "Introduction": 100.0,
           "Methods": 0.0,
@@ -499,15 +501,15 @@
       {
         "source": 1,
         "method": "TF-IDF",
-        "value": 0.923607,
+        "value": 1.0,
         "target": {
           "page": 1,
           "end_page": 1,
           "section": "Methods",
           "end_section": "Methods",
           "start": 89,
-          "end": 152,
-          "text": "We measured dissolved oxygen at six stations along the river [1",
+          "end": 149,
+          "text": "We measured dissolved oxygen at six stations along the river",
           "cited": true
         },
         "reference": {
@@ -524,15 +526,15 @@
       {
         "source": 1,
         "method": "MinHash",
-        "value": 0.9375,
+        "value": 1.0,
         "target": {
           "page": 1,
           "end_page": 1,
           "section": "Methods",
           "end_section": "Methods",
           "start": 89,
-          "end": 152,
-          "text": "We measured dissolved oxygen at six stations along the river [1",
+          "end": 149,
+          "text": "We measured dissolved oxygen at six stations along the river",
           "cited": true
         },
         "reference": {
@@ -549,15 +551,15 @@
       {
         "source": 1,
         "method": "Semantic",
-        "value": 0.985002,
+        "value": 1.0,
         "target": {
           "page": 1,
           "end_page": 1,
           "section": "Methods",
           "end_section": "Methods",
           "start": 89,
-          "end": 152,
-          "text": "We measured dissolved oxygen at six stations along the river [1",
+          "end": 149,
+          "text": "We measured dissolved oxygen at six stations along the river",
           "cited": true
         },
         "reference": {
@@ -583,7 +585,7 @@
           "start": 13,
           "end": 78,
           "text": "River sensors record temperature every hour throughout the winter",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -608,7 +610,7 @@
           "start": 13,
           "end": 78,
           "text": "River sensors record temperature every hour throughout the winter",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -633,7 +635,7 @@
           "start": 13,
           "end": 78,
           "text": "River sensors record temperature every hour throughout the winter",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,
@@ -658,7 +660,7 @@
           "start": 13,
           "end": 78,
           "text": "River sensors record temperature every hour throughout the winter",
-          "cited": true
+          "cited": false
         },
         "reference": {
           "page": 1,

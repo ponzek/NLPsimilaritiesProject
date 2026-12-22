@@ -11,7 +11,7 @@ from analyzer.ingest import read, KINDS
 from analyzer.engine import analyze
 from analyzer.model import ROOT
 from analyzer.reports import percent, summary, highlight, export, LIMITS, METHOD
-from analyzer.search import search, download
+from analyzer.search import search, download, PROVIDERS, ALL_PROVIDERS
 
 st.set_page_config(page_title="Academic Manuscript Similarity Analyzer",layout="wide")
 st.title("Academic Manuscript Similarity Analyzer")
@@ -36,15 +36,23 @@ cutoff = st.sidebar.slider("Semantic cosine cutoff",0.,1.,.80,.01,disabled=not s
 st.sidebar.caption("The cutoff is adjustable. Verify it on representative labeled data. The journal threshold is a screening preference.")
 
 with st.expander("Discover literature · optional network access"):
-    st.write("Only the query below goes to OpenAlex, Crossref and Semantic Scholar. Use public terms. Do not paste unpublished text.")
-    with st.form("search"+str(state.generation)):
+    st.write("Only the query below goes to selected public providers (OpenAlex, Crossref, Semantic Scholar, and optionally Europe PMC). Use public terms. Do not paste unpublished text.")
+    search_seq = state.setdefault("search_seq",0)
+    with st.form(f"search_{state.generation}_{search_seq}",clear_on_submit=True):
         query = st.text_input("Public title, keywords, abstract terms or DOI",max_chars=600)
-        consent = st.checkbox("I consent to sending this query to all three providers.")
+        include_epmc = st.checkbox("Include Europe PMC (OA full-text/abstracts)")
+        consent = st.checkbox("I consent to sending this query to the selected providers.",key=f"consent_{state.generation}_{search_seq}")
         if st.form_submit_button("Search",disabled=False):
+            state.search_seq = search_seq + 1
             if consent and query.strip():
-                state.results, state.failures = search(query,consent)
+                providers = ALL_PROVIDERS if include_epmc else PROVIDERS
+                state.results, state.failures = search(query,consent,providers=providers)
+                state.pop("search_warning",None)
             else:
-                st.warning("Enter a query and give consent.")
+                state.search_warning = "Enter a query and give consent."
+            st.rerun()
+    if state.get("search_warning"):
+        st.warning(state["search_warning"])
     for provider in state.get("failures",[]):
         st.warning(provider+" unavailable. Check credentials or rate limits.")
     for i,row in enumerate(state.get("results",[])):
@@ -62,8 +70,8 @@ with st.expander("Discover literature · optional network access"):
             if b.button("Request and add OA PDF",key=f"p{i}"):
                 try:
                     state.library[row["id"]] = read("article.pdf",download(row["pdf"],True),scope="OA full text",**meta)
-                except Exception:
-                    st.warning("Could not retrieve readable open-access text. Use the abstract if available.")
+                except Exception as err:
+                    st.warning(f"Could not retrieve readable open-access text ({err}). Use the abstract if available.")
         elif not row["abstract"]:
             b.caption("Metadata only · excluded")
 
@@ -126,7 +134,10 @@ r = report[stage]
 for col,label,key in zip(st.columns(3),["Exact coverage","Self-similarity","External coverage"],["exact","self_similarity","external"]):
     col.metric(label,percent(r[key]))
 (st.warning if r["review"] else st.info)(summary(r))
-st.caption(f"{len(r['sources'])} sources · {sum(s['scope']=='Abstract only' for s in r['sources'])} abstract only · Overlapping self and external percentages need not add up.")
+abstract_count = sum(s["scope"] == "Abstract only" for s in r["sources"])
+st.caption(f"{len(r['sources'])} sources · {abstract_count} abstract only · Overlapping self and external percentages need not add up.")
+if abstract_count:
+    st.info("Some compared references are Abstract only. Full-text body sections of those works were not screened.")
 overview,review,exports = st.tabs(["Corpus & sections","Passage review","Reports"])
 with overview:
     frame = pd.DataFrame(r["sources"])

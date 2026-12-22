@@ -17,6 +17,11 @@ def encoder():
         if file_digest(weights, "sha256").hexdigest() != WEIGHTS_SHA256:
             raise ValueError("Unexpected MiniLM weights. Reinstall the pinned snapshot.")
     os.environ["HF_HUB_OFFLINE"] = "1"
+    try:
+        import faiss  # Load FAISS before torch on Windows to avoid OpenMP/DLL conflicts
+        faiss.omp_set_num_threads(2)
+    except ImportError:
+        pass
     import torch
     from sentence_transformers import SentenceTransformer
     torch.set_num_threads(min(4, os.cpu_count() or 1))
