@@ -13,7 +13,7 @@ import pymupdf
 import pytest
 from docx import Document
 from analyzer.engine import analyze, sentences, sequences
-from analyzer.ingest import read
+from analyzer.ingest import extract_dois, read
 from analyzer.model import ROOT, encoder
 from analyzer.reports import export
 from analyzer.search import download, normalize_doi, search
@@ -524,6 +524,59 @@ def test_dashboard():
     next(c for c in app.checkbox if c.label.startswith("Try")).check().run()
     next(b for b in app.button if b.label == "Analyze manuscripts").click().run()
     assert not app.exception and app.metric[0].value == "73.08%"
+
+
+def test_single_column_springer_mixed_layout_url_and_ai_disclosure():
+    with pymupdf.open() as pdf:
+        page = pdf.new_page(width=595.3, height=841.9)
+        y = 60
+        for i in range(18):
+            page.insert_text((70, y), f"Full width single column prose sentence number {i} discussing quantum kernel scaling across frameworks.", fontsize=10)
+            y += 14
+        # Add small right-aligned fragments & table-like entries that previously triggered false two-column mode
+        for i in range(5):
+            page.insert_text((70, y), f"Metric {i}", fontsize=9)
+            page.insert_text((320, y), f"0.9{i}2", fontsize=9)
+            page.insert_text((420, y), f"0.1{i}4", fontsize=9)
+            y += 13
+        page.insert_text((70, y + 10), "Use of Artificial Intelligence Tools", fontsize=11)
+        page.insert_text((70, y + 26), "No AI generated empirical data were used in this study.", fontsize=10)
+        page.insert_text((70, y + 48), "Code Availability", fontsize=11)
+        page.insert_text((70, y + 64), "The benchmark is available at", fontsize=10)
+        page.insert_text((310, y + 64), "https://github.com/example/ExtendedRepo", fontsize=10)
+        page.insert_text((70, y + 86), "Author Contributions", fontsize=11)
+        page.insert_text((70, y + 102), "Author A performed methodology, software, validation, and writing.", fontsize=10)
+        p = read("single_col_mixed.pdf", pdf.tobytes())
+    assert p.text.index("https://github.com/example/ExtendedRepo") < p.text.index("Author Contributions")
+    ai_words = [w for w in p.words if w.section == "Use of Artificial Intelligence Tools"]
+    assert ai_words and all(w.kind == "declarations" for w in ai_words)
+    code_words = [w for w in p.words if w.section == "Code Availability"]
+    assert any(w.value == "extendedrepo" for w in code_words)
+
+
+def test_wrapped_heading_reconstruction_and_doi_unwrapping():
+    txt = (
+        "2.2 Data Preprocessing and Feature Scaling for Quantum\n"
+        "Feature Maps\n"
+        "Feature scaling determines rotation angles inside quantum encoding circuits.\n"
+    )
+    p = read("wrapped_heading.txt", txt.encode())
+    assert {w.section for w in p.words} == {"2.2 Data Preprocessing and Feature Scaling for Quantum Feature Maps"}
+    assert p.words[0].value == "feature" and p.words[1].value == "scaling"
+
+    ref_text = (
+        "Havlicek et al. Nature 2019 https://doi.org/10.1038/\n"
+        "s41586-019-0980-2.\n"
+        "Slabbert and Petruccione 2025 https:\n"
+        "//doi.org/10.1116/5.0261885)\n"
+        "Slysz et al. 2023 https://doi.org/\n"
+        "10.1007/978-3-031-36030-5_15,\n"
+    )
+    assert extract_dois(ref_text) == [
+        "10.1038/s41586-019-0980-2",
+        "10.1116/5.0261885",
+        "10.1007/978-3-031-36030-5_15",
+    ]
 
 
 def test_consent_resets_per_submission(monkeypatch):

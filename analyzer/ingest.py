@@ -22,7 +22,8 @@ CANONICAL_HEADING = re.compile(
     r"materials and methods|methods?|methodology|experimental setup|experiments?|"
     r"results?(?: and discussion)?|discussion|conclusions?|concluding remarks|"
     r"references|bibliography|works cited|acknowledg[e]?ments?|"
-    r"declarations?|funding|competing interests?|conflicts? of interest|"
+    r"statements? and declarations?|declarations?|funding|competing interests?|conflicts? of interest|"
+    r"use of artificial intelligence(?: tools)?|"
     r"ethics? approval|ethical approval|consent to participate|consent for publication|"
     r"data availability|code availability|author contributions?|supplementary information|"
     r"appendix(?:\s+[a-z0-9]+)?(?:\s*[:.\-].{0,60})?"
@@ -36,7 +37,8 @@ REF_HEADING = re.compile(
 )
 DECL_HEADING = re.compile(
     r"^(?:(?:[IVXL]+\.|[1-9]\d?(?:\.\d+)*\.?)\s+)?(?:"
-    r"declarations?|funding|competing interests?|conflicts? of interest|"
+    r"statements? and declarations?|declarations?|funding|competing interests?|conflicts? of interest|"
+    r"use of artificial intelligence(?: tools)?|"
     r"ethics? approval|ethical approval|consent to participate|consent for publication|"
     r"data availability|code availability|author contributions?|supplementary information)$",
     re.I,
@@ -82,6 +84,8 @@ def _is_heading_line(s, base):
     if not stripped or len(stripped) > 95:
         return False
     if CANONICAL_HEADING.fullmatch(stripped):
+        if stripped.islower():
+            return False
         return True
     if base == "references":
         return False
@@ -135,7 +139,7 @@ def _split_line_segments(line):
         prev = groups[-1][-1]
         pb, sb = prev.get("bbox"), sp.get("bbox")
         size = max(float(sp.get("size") or 10.0), float(prev.get("size") or 10.0), 8.0)
-        if pb and sb and (sb[0] - pb[2]) > max(1.4 * size, 12.0):
+        if pb and sb and (sb[0] - pb[2]) > max(1.8 * size, 18.0):
             groups.append([sp])
         else:
             groups[-1].append(sp)
@@ -182,6 +186,12 @@ def pdf_lines(page):
             if y_overlap < 2:
                 continue
             cross = sum(1 for l in lines if l[1] < gx - 4 and l[2] > gx + 4)
+            if cross > 0.30 * len(lines) or (len(left) + len(right)) < 2 * cross:
+                continue
+            left_aligned = max(sum(1 for o in left if abs(o[1] - l[1]) <= 25.0) for l in left)
+            right_aligned = max(sum(1 for o in right if abs(o[1] - l[1]) <= 25.0) for l in right)
+            if left_aligned < 3 or right_aligned < 3:
+                continue
             score = (y_overlap - 2 * cross, min(len(left), len(right)), -abs(gx - mid))
             if best_score is None or score > best_score:
                 best_score = score
@@ -304,6 +314,24 @@ def tokens(s, offset):
         yield m[0], positions[m.start()], positions[m.end() - 1] + 1
 
 
+def extract_dois(text):
+    """Unwrap line-broken DOIs from extracted PDF/text content and return unique normalized DOIs."""
+    s = re.sub(r"(https?:)[ \t]*\r?\n[ \t]*(//(?:dx\.)?doi\.org/)", r"\1\2", text, flags=re.I)
+    s = re.sub(r"(https?://(?:dx\.)?doi\.org/)[ \t]*\r?\n[ \t]*", r"\1", s, flags=re.I)
+    s = re.sub(r"(10\.\d{4,9}/)[ \t]*\r?\n[ \t]*", r"\1", s)
+    s = re.sub(r"(10\.\d{4,9}/[^\s,;)\]>\"']*-)[ \t]*\r?\n\s*([^\s,;)\]>\"']+)", r"\1\2", s)
+    s = re.sub(r"(10\.\d{4,9}/[^\s,;)\]>\"']*\.)[ \t]*\r?\n\s*(\d+)", r"\1\2", s)
+    found = []
+    seen = set()
+    for m in re.finditer(r"10\.\d{4,9}/[^\s,;)\]>\"']+", s):
+        doi = m[0].rstrip(".,;:)]}>")
+        key = doi.casefold()
+        if doi and key not in seen:
+            seen.add(key)
+            found.append(doi)
+    return found
+
+
 def read(name, data, **metadata):
     raw = extract(name, data)
     tex = name.lower().endswith((".tex", ".latex"))
@@ -325,13 +353,32 @@ def read(name, data, **metadata):
     sentence = 0
     groups = []
     boundary = True
+    pending_heading_page = None
     for start, page, line, key in rows:
         if tex:
             line = re.split(r"(?<!\\)%", line)[0].ljust(len(line))
         s = line.strip()
         if not s:
             boundary = True
+            pending_heading_page = None
             continue
+        if (
+            pending_heading_page == page
+            and base == ""
+            and not s.startswith(("@header ", "@footer "))
+            and not (key[0] and (len(edges[key]) >= 2 and len(s) < 120 or s.isdigit()))
+            and not _is_display_equation(s)
+            and not _is_heading_line(s, base)
+            and 1 <= len(s.split()) <= 5
+            and len(s) <= 55
+            and s[0].isupper()
+            and s[-1] not in ".?!;:"
+        ):
+            section = f"{section} {s}"
+            pending_heading_page = None
+            boundary = True
+            continue
+        pending_heading_page = None
         kind = base
         if s.startswith(("@header ", "@footer ")):
             kind = s[1:7] + "s"
@@ -383,6 +430,8 @@ def read(name, data, **metadata):
                         base = ""
                     boundary = True
                     if not h or not s[h.end():].strip():
+                        if not h and base == "" and not s.endswith(":"):
+                            pending_heading_page = page
                         continue
                     kind = base
                     end = line.index(s) + h.end()

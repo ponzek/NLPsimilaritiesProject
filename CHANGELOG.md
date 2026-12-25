@@ -61,3 +61,13 @@ All fixes below are implemented on branch `fix/audit-remediation` (Phase 4 seman
   - Clamped FAISS `IndexFlatIP` scores to `[-1.0, 1.0]`.
 - **Additional Windows Runtime Fix — `faiss` DLL load order** ([analyzer/\_\_init\_\_.py](analyzer/__init__.py), [analyzer/model.py](analyzer/model.py), [analyzer/engine.py](analyzer/engine.py), [tests/test_analyzer.py](tests/test_analyzer.py)):
   - Preloaded `faiss` prior to `pymupdf`/`onnxruntime`/`torch` to prevent Windows `0xc0000008` (`STATUS_INVALID_HANDLE`) fatal exceptions in `swigfaiss.py` when `faiss` initializes after other native DLLs.
+
+## Post-Audit Phase A Extraction Refinements
+
+- **Mixed-layout single-column Springer PDF handling, wrapped headings & DOI unwrapping** ([analyzer/ingest.py](analyzer/ingest.py), [tests/test_analyzer.py](tests/test_analyzer.py)):
+  - Prevented false two-column detection on single-column pages containing tables, equations, or justified URLs by requiring `cross <= 0.30 * len(lines)`, `(len(left) + len(right)) >= 2 * cross`, and persistent column-margin alignment (`>= 3` lines within `25 pt` on each side).
+  - Tightened `_split_line_segments()` horizontal gap threshold to `max(1.8 * size, 18.0)` so stretched justified prose/URLs stay intact while overflowing two-column lines stay separated.
+  - Added wrapped multi-line section heading reconstruction and rejected all-lowercase standalone `CANONICAL_HEADING` false positives (e.g., wrapped `"experiment"`/`"results"` tokens inside justified back matter).
+  - Added `Statements and Declarations` and `Use of Artificial Intelligence Tools` under `declarations`.
+  - Added `extract_dois()` to unwrap DOIs split across PDF line/blank-line breaks after `/`, `-`, and `.`.
+  - **Regression tests:** `test_single_column_springer_mixed_layout_url_and_ai_disclosure`, `test_wrapped_heading_reconstruction_and_doi_unwrapping` (26/26 tests passing standalone with `-p no:faulthandler`).
